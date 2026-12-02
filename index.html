@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Service in 3 Steps</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#ffffff;color:#111;padding:16px}
+.wrap{max-width:680px;margin:0 auto;padding-bottom:32px}
+h1{font-size:32px;line-height:1.1;text-align:center} .sub{text-align:center;font-size:14px;color:#555;font-weight:600}
+.btn{width:100%;min-height:56px;border:2px solid #111;border-radius:12px;background:#fff;color:#111;padding:14px 16px;font-size:18px;font-weight:800;text-align:left;cursor:pointer;margin-bottom:12px}
+.btn-green{width:100%;min-height:56px;border-radius:12px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:18px;text-align:center;padding:14px}
+.btn-black{width:100%;min-height:56px;border-radius:12px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:17px;text-align:center;padding:14px}
+select{width:100%;min-height:56px;border:2px solid #111;border-radius:12px;padding:0 14px;font-size:16px;font-weight:600}
+.ci-btn{min-height:56px;border-radius:12px;border:2px solid #111;background:#fff;font-weight:800;font-size:16px;cursor:pointer;padding:10px;flex:1}
+.ci-btn.active{background:#111;color:#fff}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;margin-bottom:12px}
+.card b{font-size:18px} .price{margin-top:5px;font-size:17px;font-weight:800;color:#333}
+.back{margin-top:20px;min-height:56px;width:100%;border-radius:12px;border:2px solid #111;background:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.hidden{display:none} .box{margin-top:20px;background:#f6f6f6;border:1px solid #ddd;border-radius:12px;padding:16px}
+</style></head><body><div class="wrap">
+<h1>Find Your Service<br>in 3 Steps</h1>
+<p class="sub">All Main Services Start From Rs.999* Onwards | *subject to details in clarity meet and work type | Action Planner Rs.299* Trial Only</p>
+<div id="main">
+<button class="btn" onclick="show('b2c')">1. Direct User - B2C - For My Own Problem</button>
+<button class="btn" onclick="show('b2b')">2. Business - B2B - For My Business</button>
+<button class="btn" onclick="show('channel')">3. Channel Partner - Sell With Us</button>
+<button class="btn" onclick="show('affiliation')">4. Affiliation - Institute / Organisation</button>
+<button class="btn" onclick="show('collaborator')">5. Collaborator - Work With Us</button>
+<p style="font-weight:800;font-size:16px;margin-top:18px">JRS Building Materials - Separate</p>
+<a class="btn-black" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/" target="_blank">Check Wholesale Price - Plywood + Hardware</a>
+</div>
+<div id="b2c" class="hidden">
+<h2>Direct User - B2C</h2>
+<label style="font-weight:800;font-size:17px">What kind of service do you need?</label><br><br>
+<select id="need" onchange="onNeed()">
+<option value="">Select service type</option>
+<option value="1">1 New Construction / Layout / Vastu / Start</option>
+<option value="2">2 Site Control / Quality / Work / BOQ / PMC</option>
+<option value="3">3 Maintenance / Repair</option>
+<option value="4">4 Sales / Lead / Payment / Follow-up</option>
+<option value="5">5 Vendor / Supplier / Professional Finding</option>
+<option value="6">6 Digital Setup</option>
+<option value="7">7 Automation / AI / Lead System</option>
+<option value="8">8 Learning / Teaching / Skill</option>
+<option value="9">9 Any 1 Stuck Problem - Action Planner Trial Rs.299*</option>
+<option value="10">10 Personal - Private / Exclusive (Separate)</option>
+</select>
+<div id="sectorRow" class="hidden" style="display:flex;gap:12px;margin-top:16px">
+<button class="ci-btn" id="ciBtn" onclick="setSector('CI')">CI - Construction Industry</button>
+<button class="ci-btn" id="nciBtn" onclick="setSector('NCI')">NCI - Non-Construction</button>
+</div>
+<p id="sectorHint" class="hidden" style="color:#555">Now select CI or NCI</p>
+<div id="results"></div>
+<button class="back" onclick="show('main')">Back</button>
+</div>
+<div id="b2b" class="hidden"><h2>Business - B2B</h2><p style="font-size:18px;line-height:1.5">Thanks for choosing Business - B2B. To know the details, click and sign up.</p><a class="btn-green" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/" target="_blank">Click Here To Sign Up & Get Business Benefits</a><button class="back" onclick="show('main')">Back</button></div>
+<div id="channel" class="hidden"><h2>Channel Partner</h2><p style="font-size:18px;line-height:1.5">Thanks for choosing Channel Partner. To know the details, click and sign up.</p><a class="btn-green" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/" target="_blank">Click Here To Sign Up & Get Business Benefits</a><button class="back" onclick="show('main')">Back</button></div>
+<div id="affiliation" class="hidden"><h2>Affiliation</h2><p style="font-size:18px;line-height:1.5">Thanks for choosing Affiliation. To know the details, click and sign up.</p><a class="btn-green" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/" target="_blank">Click Here To Sign Up & Get Business Benefits</a><button class="back" onclick="show('main')">Back</button></div>
+<div id="collaborator" class="hidden"><h2>Collaborator</h2><p style="font-size:18px;line-height:1.5">Thanks for choosing Collaborator. To know the details, click and sign up.</p><a class="btn-green" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/" target="_blank">Click Here To Sign Up & Get Business Benefits</a><button class="back" onclick="show('main')">Back</button></div>
+</div>
+<script>
+var sector=null;
+function show(id){['main','b2c','b2b','channel','affiliation','collaborator'].forEach(function(x){document.getElementById(x).classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+function onNeed(){
+  var need=document.getElementById('need').value; sector=null;
+  document.getElementById('ciBtn').classList.remove('active');document.getElementById('nciBtn').classList.remove('active');
+  document.getElementById('results').innerHTML='';
+  if(['1','2','3','6','8'].indexOf(need)>=0){
+    document.getElementById('sectorRow').classList.remove('hidden');document.getElementById('sectorRow').style.display='flex';
+    document.getElementById('sectorHint').classList.remove('hidden');
+  } else {
+    document.getElementById('sectorRow').classList.add('hidden');document.getElementById('sectorHint').classList.add('hidden');
+    render();
+  }
+}
+function setSector(s){sector=s;document.getElementById('ciBtn').classList.toggle('active',s==='CI');document.getElementById('nciBtn').classList.toggle('active',s==='NCI');render();}
+function render(){
+  var need=document.getElementById('need').value; var out=document.getElementById('results'); if(!need){out.innerHTML='';return;}
+  var data={
+    '1-CI':[['Aapka Naksha 2D','Rs.999* - 2-3 Days'],['Aapka Naksha 3D+Vastu','Rs.2,499* - 4-5 Days'],['Be Prepared','Rs.1,999* - 3 Days']],
+    '2-CI':[['KYG','Rs.1,999*'],['Site Anusasan','Rs.1,999*'],['KYW','Rs.2,999*']],
+    '3-CI':[['Maintenance','Rs.999* - Inspection Capped']],
+    '4':[['Sales ki Bhasha','Rs.1,999*'],['CEGPA','Rs.999*'],['ANGAD Follow Up','Rs.999*']],
+    '5':[['ANGAD','Rs.4,999* - 3-5 Days']],
+    '6-NCI':[['BUILD Quick','Rs.1,999*'],['BUILD Professional','Rs.4,999* - Per Month']],
+    '7':[['Lead Generation Automation','Rs.9,999* Onwards'],['AI Application','Rs.9,999* Onwards']],
+    '8-NCI':[['SEEKHO','Rs.1,999* Per Skill'],['Online Teacher','Rs.999* Per Session']],
+    '9':[['Action Planner','Rs.299* Trial - 1-2 Days']],
+    '10':[['Online Relationship Guide Coach','Rs.999* Per Session - Private 1-to-1 Only']]
+  };
+  var key=need; if(['1','2','3','6','8'].indexOf(need)>=0){ if(!sector){out.innerHTML='';return;} key=need+'-'+sector; if(!data[key]){out.innerHTML='<div class="box"><b>This is '+(need==='6'||need==='8'?'NCI':'CI')+' only - See '+(need==='6'||need==='8'?'NCI':'CI')+' services</b></div>';return;} }
+  var list=data[key]||[]; var h='<div class="box">';
+  list.forEach(function(it){h+='<div class="card"><b>'+it[0]+'</b><div class="price">'+it[1]+'</div></div>';});
+  h+='</div>'; out.innerHTML=h;
+}
+</script></body></html>
