@@ -36,26 +36,18 @@ select{width:100%;min-height:56px;border:2px solid #111;border-radius:12px;paddi
 </div>
 <div id="b2c" class="hidden">
 <h2>Direct User - B2C</h2>
-<label style="font-weight:800;font-size:17px">What kind of service do you need?</label><br><br>
-<select id="need" onchange="onNeed()">
-<option value="">Select service type</option>
-<option value="1">1 New Construction / Layout / Vastu / Start</option>
-<option value="2">2 Site Control / Quality / Work / BOQ / PMC</option>
-<option value="3">3 Maintenance / Repair</option>
-<option value="4">4 Sales / Lead / Payment / Follow-up</option>
-<option value="5">5 Vendor / Supplier / Professional Finding</option>
-<option value="6">6 Digital Setup</option>
-<option value="7">7 Automation / AI / Lead System</option>
-<option value="8">8 Learning / Teaching / Skill</option>
-<option value="9">9 Any 1 Stuck Problem - Action Planner Trial Rs.299*</option>
-<option value="10">10 Personal - Private / Exclusive (Separate)</option>
-<option value="11">11 Third Eye 👁️ Remote PMC - Construction / Interior Monitoring</option>
-</select>
-<div id="sectorRow" class="hidden" style="display:flex;gap:12px;margin-top:16px">
+<p style="font-size:17px;font-weight:800">Step 1. Choose your industry</p>
+<div id="trackRow" style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0">
 <button class="ci-btn" id="ciBtn" onclick="setSector('CI')">CI - Construction Industry</button>
-<button class="ci-btn" id="nciBtn" onclick="setSector('NCI')">NCI - Non-Construction</button>
+<button class="ci-btn" id="nciBtn" onclick="setSector('NCI')">NCI - Non-Construction Industry</button>
 </div>
-<p id="sectorHint" class="hidden" style="color:#555">Now select CI or NCI</p>
+<p id="trackHint" style="color:#555">Select CI or NCI first. The relevant services will appear next.</p>
+<div id="categoryArea" class="hidden">
+<p style="font-size:17px;font-weight:800">Step 2. Select your problem / service category</p>
+<select id="need" onchange="onNeed()">
+<option value="">Select service category</option>
+</select>
+</div>
 <div id="results"></div>
 <button class="back" onclick="show('main')">Back</button>
 </div>
@@ -66,38 +58,51 @@ select{width:100%;min-height:56px;border:2px solid #111;border-radius:12px;paddi
 </div>
 <script>
 var sector=null;
+var categoryOptions={
+ CI:[['1','New Construction / Layout / Vastu / Start'],['2','Site Control / Quality / Work / BOQ / PMC'],['3','Maintenance / Repair'],['4','Sales / Lead / Payment / Follow-up'],['5','Vendor / Supplier / Professional Finding'],['7','Automation / AI / Lead System'],['9','Any 1 Stuck Problem - Action Planner Trial Rs.299*'],['11','Third Eye - Remote PMC / Construction Monitoring']],
+ NCI:[['4','Sales / Lead / Payment / Follow-up'],['5','Vendor / Supplier / Professional Finding'],['6','Digital Setup'],['7','Automation / AI / Lead System'],['8','Learning / Teaching / Skill'],['9','Any 1 Stuck Problem - Action Planner Trial Rs.299*'],['10','Personal - Private / Exclusive']]
+};
 function show(id){['main','b2c','b2b','channel','affiliation','collaborator'].forEach(function(x){document.getElementById(x).classList.add('hidden')});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
-function onNeed(){
-  var need=document.getElementById('need').value; sector=null;
-  document.getElementById('ciBtn').classList.remove('active');document.getElementById('nciBtn').classList.remove('active');
-  document.getElementById('results').innerHTML='';
-  if(['1','2','3','6','8'].indexOf(need)>=0){
-    document.getElementById('sectorRow').classList.remove('hidden');document.getElementById('sectorRow').style.display='flex';
-    document.getElementById('sectorHint').classList.remove('hidden');
-  } else {
-    document.getElementById('sectorRow').classList.add('hidden');document.getElementById('sectorHint').classList.add('hidden');
-    render();
-  }
+function setSector(s){
+ sector=s;
+ document.getElementById('ciBtn').classList.toggle('active',s==='CI');
+ document.getElementById('nciBtn').classList.toggle('active',s==='NCI');
+ document.getElementById('trackHint').classList.add('hidden');
+ document.getElementById('categoryArea').classList.remove('hidden');
+ var sel=document.getElementById('need');
+ sel.innerHTML='<option value="">Select service category</option>';
+ categoryOptions[s].forEach(function(item){
+   var op=document.createElement('option');op.value=item[0];op.textContent=item[0]+' '+item[1];sel.appendChild(op);
+ });
+ document.getElementById('results').innerHTML='';
 }
-function setSector(s){sector=s;document.getElementById('ciBtn').classList.toggle('active',s==='CI');document.getElementById('nciBtn').classList.toggle('active',s==='NCI');render();}
+function onNeed(){render();}
 function render(){
-  var need=document.getElementById('need').value; var out=document.getElementById('results'); if(!need){out.innerHTML='';return;}
-  var data={
-    '1-CI':[['Aapka Naksha 2D','Rs.999*','2-3 Days','Clear 2D layout, room placement.'],['Aapka Naksha 3D + Vastu','Rs.2,499*','4-5 Days','3D view and Vastu-aligned layout.'],['Be Prepared','Rs.1,999*','3 Days','Pre-construction checklist, budget and BOQ clarity.']],
-    '2-CI':[['KYG (Know Your Ground)','Rs.1,999*','2 Days','Site reality check.'],['Site Anusasan','Rs.1,999*','3 Days','Site discipline and quality checkpoints.'],['KYW (Know Your Work)','Rs.2,999*','3 Days','BOQ and work review.'],],
-    '3-CI':[['Maintenance Repair & Care','Rs.999*','Inspection 1-2 Days','Waterproofing, electrical, plumbing, carpenter. Inspection capped.']],
-    '4':[['Sales ki Bhasha','Rs.1,999*','2-3 Days','Simple sales words and objection handling.'],['CEGPA','Rs.999*','1-2 Days','Payment follow-up in polite, firm language.'],['ANGAD Follow Up','Rs.999*','2-3 Days','Follow-up sequence for leads.']],
-    '5':[['ANGAD','Rs.4,999*','3-5 Days','Verified vendor, supplier or professional finding.']],
-    '6-NCI':[['BUILD Quick','Rs.1,999*','3-5 Days','Catalogue setup and a basic online showroom.'],['BUILD Professional','Rs.4,999* PER MONTH','Monthly','E-commerce / showroom setup. Monthly, not one-time.']],
-    '7':[['Lead Generation Automation','Rs.9,999* Onwards','7-14 Days','Lead capture and follow-up automation.'],['AI Application','Rs.9,999* Onwards','7-14 Days','AI use-case matched to your work.']],
-    '8-NCI':[['SEEKHO Skill Training','Rs.1,999* Per Skill','14-30 Days','One skill (catalogue, e-commerce, social media or automation) step by step.'],['Online Teacher','Rs.999* Per Session','Per Session','Live guided session and doubt clearing.']],
-    '9':[['Action Planner','Rs.299* Trial','1-2 Days','7-day action plan for one stuck problem.']],
-    '10':[['Online Relationship Guide Coach','Rs.999* Per Session','45-60 Min','Private 1-to-1 session only.']],
-    '11':[['Third Eye 👁️ Remote PMC','Rs.12,000*','As agreed','Remote monitoring, progress reviews and quality observations for new civil construction and interior projects.']]
-  };
-  var key=need; if(['1','2','3','6','8'].indexOf(need)>=0){ if(!sector){out.innerHTML='';return;} key=need+'-'+sector; if(!data[key]){out.innerHTML='<div class="box"><b>This service type is for '+(need==='6'||need==='8'?'NCI (Non-Construction)':'CI (Construction)')+' only. Please select '+(need==='6'||need==='8'?'NCI':'CI')+'.</b></div>';return;} }
-  var list=data[key]||[]; var h='<div class="box">';
-  list.forEach(function(it){var msg=encodeURIComponent('Hello Mydigi, I want to know about: '+it[0]);h+='<div class="card"><b>'+it[0]+'</b><div class="price">'+it[1]+'</div><div class="del">Delivery: '+it[2]+'</div><div class="what">'+it[3]+'</div><a class="wa" href="'+'https://wa.me/917894531187?text='+msg+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>';});h+='<p class="foot">*Price subject to details in clarity meet and work type.</p>';
-  h+='</div>'; out.innerHTML=h;
+ var need=document.getElementById('need').value;
+ var out=document.getElementById('results');
+ if(!need||!sector){out.innerHTML='';return;}
+ var data={
+ '1-CI':[['Aapka Naksha 2D','Rs.999*','2-3 Days','Clear 2D layout, room placement.'],['Aapka Naksha 3D + Vastu','Rs.2,499*','4-5 Days','3D view and Vastu-aligned layout.'],['Be Prepared','Rs.1,999*','3 Days','Pre-construction checklist, budget and BOQ clarity.']],
+ '2-CI':[['KYG (Know Your Ground)','Rs.1,999*','2 Days','Site reality check.'],['Site Anusasan','Rs.1,999*','3 Days','Site discipline and quality checkpoints.'],['KYW (Know Your Work)','Rs.2,999*','3 Days','BOQ and work review.']],
+ '3-CI':[['Maintenance Repair & Care','Rs.999*','Inspection 1-2 Days','Waterproofing, electrical, plumbing, carpenter. Inspection capped.']],
+ '4':[['Sales ki Bhasha','Rs.1,999*','2-3 Days','Simple sales words and objection handling.'],['CEGPA','Rs.999*','1-2 Days','Payment follow-up in polite, firm language.'],['ANGAD Follow Up','Rs.999*','2-3 Days','Follow-up sequence for leads.']],
+ '5':[['ANGAD','Rs.4,999*','3-5 Days','Verified vendor, supplier or professional finding.']],
+ '6-NCI':[['BUILD Quick','Rs.1,999*','3-5 Days','Catalogue setup and a basic online showroom.'],['BUILD Professional','Rs.4,999* PER MONTH','Monthly','E-commerce / showroom setup. Monthly, not one-time.']],
+ '7':[['Lead Generation Automation','Rs.9,999* Onwards','7-14 Days','Lead capture and follow-up automation.'],['AI Application','Rs.9,999* Onwards','7-14 Days','AI use-case matched to your work.']],
+ '8-NCI':[['SEEKHO Skill Training','Rs.1,999* Per Skill','14-30 Days','One skill (catalogue, e-commerce, social media or automation) step by step.'],['Online Teacher','Rs.999* Per Session','Per Session','Live guided session and doubt clearing.']],
+ '9':[['Action Planner','Rs.299* Trial','1-2 Days','7-day action plan for one stuck problem.']],
+ '10-NCI':[['Online Relationship Guide Coach','Rs.999* Per Session','45-60 Min','Private 1-to-1 session only.']],
+ '11-CI':[['Third Eye 👁️ Remote PMC','Rs.12,000*','As agreed','Remote monitoring, progress reviews and quality observations for new civil construction and interior projects.']]
+ };
+ var key=(['1','2','3','6','8','10','11'].indexOf(need)>=0)?need+'-'+sector:need;
+ var list=data[key]||[];
+ if(!list.length){out.innerHTML='<div class="box">No services are currently listed in this category for '+(sector==='CI'?'Construction Industry':'Non-Construction Industry')+'. Please choose another category or contact us.</div>';return;}
+ var h='<div class="box">';
+ list.forEach(function(it){
+   var msg=encodeURIComponent('Hello Mydigi, I want to know about: '+it[0]);
+   h+='<div class="card"><b>'+it[0]+'</b><div class="price">'+it[1]+'</div><div class="del">Delivery: '+it[2]+'</div><div class="what">'+it[3]+'</div><a class="wa" href="https://wa.me/917894531187?text='+msg+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>';
+ });
+ h+='<p class="foot">*Price subject to details in clarity meet and work type.</p></div>';
+ out.innerHTML=h;
 }
 </script></body></html>
